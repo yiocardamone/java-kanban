@@ -1,4 +1,6 @@
-package com.praktickum.yandex;
+package com.praktickum.yandex.model;
+
+import com.praktickum.yandex.Status;
 
 import java.util.List;
 import java.util.ArrayList;
