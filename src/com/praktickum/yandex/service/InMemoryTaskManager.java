@@ -3,31 +3,33 @@ package com.praktickum.yandex.service;
 import com.praktickum.yandex.Status;
 import com.praktickum.yandex.model.*;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
-public class Manager {
-
+public class InMemoryTaskManager implements TaskManager {
     int identifier = 0;
 
     private final Map<Integer, Task> tasks = new HashMap<>();
     private final Map<Integer, Epic> epics = new HashMap<>();
     private final Map<Integer, Subtask> subtasks = new HashMap<>();
 
+    @Override
     public List<Task> getTasks() {
         return new ArrayList<>(tasks.values());
     }
 
+    @Override
     public List<Subtask> getSubtasks() {
         return new ArrayList<>(subtasks.values());
     }
 
+    @Override
     public List<Epic> getEpics() {
         return new ArrayList<>(epics.values());
     }
 
+    HistoryManager historyManager = new InMemoryHistoryManager();
+
+    @Override
     public List<Subtask> getEpicSubtasks(int epicId) {
         List<Subtask> subtasksSegment = new ArrayList<>();
         Epic epic = epics.get(epicId);
@@ -40,30 +42,37 @@ public class Manager {
         return null;
     }
 
+    @Override
     public Task getTask(int id) {
         Task individualTask = null;
         if (tasks.containsKey(id)) {
             individualTask = tasks.get(id);
+            historyManager.addTaskHistory(individualTask);
         }
         return individualTask;
     }
 
+    @Override
     public Subtask getSubtask(int id) {
         Subtask individualTask = null;
         if (subtasks.containsKey(id)) {
             individualTask = subtasks.get(id);
+            historyManager.addTaskHistory(individualTask);
         }
         return individualTask;
     }
 
+    @Override
     public Epic getEpic(int id) {
         Epic individualTask = null;
         if (epics.containsKey(id)) {
             individualTask = epics.get(id);
+            historyManager.addTaskHistory(individualTask);
         }
         return individualTask;
     }
 
+    @Override
     public void addNewTask(Task task) {
         if (task != null) {
             task.setId(++identifier);
@@ -71,6 +80,7 @@ public class Manager {
         }
     }
 
+    @Override
     public void addNewEpic(Epic epic) {
         if (epic != null) {
             epic.setId(++identifier);
@@ -78,6 +88,7 @@ public class Manager {
         }
     }
 
+    @Override
     public void addNewSubtask(Subtask subtask) {
         if (subtask != null) {
             int epicId = subtask.getEpicId();
@@ -90,18 +101,21 @@ public class Manager {
         }
     }
 
+    @Override
     public void updateTask(int id, Task task) {
         if (task != null && tasks.containsKey(id)) {
             tasks.replace(id, task);
         }
     }
 
+    @Override
     public void updateEpic(int id, Epic epic) {
         if (epic != null && epics.containsKey(id)) {
             tasks.replace(id, epic);
         }
     }
 
+    @Override
     public void updateSubtask(int id, Subtask subtask) {
         if (subtask != null && subtasks.containsKey(id)) {
             subtasks.replace(id, subtask);
@@ -109,7 +123,8 @@ public class Manager {
         }
     }
 
-    private void updateEpicStatus(int epicId) {
+    @Override
+    public void updateEpicStatus(int epicId) {
         int[] arr = new int[2];
         Epic individualEpic = epics.get(epicId);
         List<Integer> list = individualEpic.getSubtaskIds();
@@ -131,10 +146,12 @@ public class Manager {
         }
     }
 
+    @Override
     public void removeTask(int id) {
         tasks.remove(id);
     }
 
+    @Override
     public void removeEpic(int id) {
         if (epics.containsKey(id)) {
             for (int idSub : epics.get(id).getSubtaskIds()) {
@@ -144,6 +161,7 @@ public class Manager {
         }
     }
 
+    @Override
     public void removeSubtask(int id) {
         if (subtasks.containsKey(id)) {
             int epicId = subtasks.get(id).getEpicId();
@@ -154,15 +172,18 @@ public class Manager {
         }
     }
 
+    @Override
     public void deleteTasks() {
         tasks.clear();
     }
 
+    @Override
     public void deleteEpics() {
         epics.clear();
         subtasks.clear();
     }
 
+    @Override
     public void deleteSubtasks() {
         subtasks.clear();
         for (Epic epic : epics.values()) {
