@@ -3,7 +3,6 @@ package com.praktickum.yandex;
 import com.praktickum.yandex.model.Epic;
 import com.praktickum.yandex.model.Subtask;
 import com.praktickum.yandex.model.Task;
-import com.praktickum.yandex.service.HistoryManager;
 import com.praktickum.yandex.service.TaskManager;
 import com.praktickum.yandex.service.Managers;
 
@@ -11,7 +10,6 @@ public class Main {
 
     public static void main(String[] args) {
         TaskManager inMemoryTaskManager = Managers.getDefault();
-        HistoryManager inMemoryHistoryManager = Managers.getDefaultHistory();
 
         inMemoryTaskManager.addNewTask(new Task("Задача 1", "Описание задачи 1", Status.NEW));
         inMemoryTaskManager.addNewTask(new Task("Этот элемент сдвигается", "Описание задачи 2", Status.NEW));
@@ -35,7 +33,7 @@ public class Main {
         inMemoryTaskManager.getSubtask(7);
         inMemoryTaskManager.getEpic(3);
 
-        System.out.println(inMemoryHistoryManager.getHistory());
+        System.out.println(inMemoryTaskManager.getHistory());
 
     }
 }

@@ -7,6 +7,9 @@ import com.praktickum.yandex.model.Task;
 import java.util.List;
 
 public interface TaskManager {
+
+    List<Task> getHistory();
+
     List<Task> getTasks();
 
     List<Subtask> getSubtasks();

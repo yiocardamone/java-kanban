@@ -6,11 +6,18 @@ import com.praktickum.yandex.model.*;
 import java.util.*;
 
 public class InMemoryTaskManager implements TaskManager {
-    int identifier = 0;
+    private int identifier = 0;
 
     private final Map<Integer, Task> tasks = new HashMap<>();
     private final Map<Integer, Epic> epics = new HashMap<>();
     private final Map<Integer, Subtask> subtasks = new HashMap<>();
+
+    private final HistoryManager historyManager = Managers.getDefaultHistory();
+
+    @Override
+    public List<Task> getHistory() {
+        return historyManager.getHistory();
+    }
 
     @Override
     public List<Task> getTasks() {
@@ -27,7 +34,6 @@ public class InMemoryTaskManager implements TaskManager {
         return new ArrayList<>(epics.values());
     }
 
-    HistoryManager historyManager = new InMemoryHistoryManager();
 
     @Override
     public List<Subtask> getEpicSubtasks(int epicId) {
@@ -44,32 +50,32 @@ public class InMemoryTaskManager implements TaskManager {
 
     @Override
     public Task getTask(int id) {
-        Task individualTask = null;
+        Task task = null;
         if (tasks.containsKey(id)) {
-            individualTask = tasks.get(id);
-            historyManager.addTaskHistory(individualTask);
+            task = tasks.get(id);
+            historyManager.addTaskHistory(task);
         }
-        return individualTask;
+        return task;
     }
 
     @Override
     public Subtask getSubtask(int id) {
-        Subtask individualTask = null;
+        Subtask subtask = null;
         if (subtasks.containsKey(id)) {
-            individualTask = subtasks.get(id);
-            historyManager.addTaskHistory(individualTask);
+            subtask = subtasks.get(id);
+            historyManager.addTaskHistory(subtask);
         }
-        return individualTask;
+        return subtask;
     }
 
     @Override
     public Epic getEpic(int id) {
-        Epic individualTask = null;
+        Epic epic = null;
         if (epics.containsKey(id)) {
-            individualTask = epics.get(id);
-            historyManager.addTaskHistory(individualTask);
+            epic = epics.get(id);
+            historyManager.addTaskHistory(epic);
         }
-        return individualTask;
+        return epic;
     }
 
     @Override
