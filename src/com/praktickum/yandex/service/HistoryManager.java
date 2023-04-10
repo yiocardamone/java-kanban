@@ -7,5 +7,7 @@ import java.util.List;
 public interface HistoryManager {
     List<Task> getHistory();
 
-    void addTaskHistory(Task task);
+    void remove(int id);
+
+    void add(Task task);
 }
