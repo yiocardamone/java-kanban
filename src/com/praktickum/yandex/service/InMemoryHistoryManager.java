@@ -2,25 +2,42 @@ package com.praktickum.yandex.service;
 
 import com.praktickum.yandex.model.Task;
 
-import java.util.LinkedList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class InMemoryHistoryManager implements HistoryManager {
 
-    private final List<Task> history = new LinkedList<>();
+    private final CustomLinkedList historyManager;
+    private final Map<Integer, Node<Task>> ManageNodeIsRemove;
 
-    private static final int CAPACITY = 10;
+    public InMemoryHistoryManager() {
+
+        historyManager = new CustomLinkedList();
+        ManageNodeIsRemove = new HashMap<>();
+
+    }
 
     @Override
-    public void addTaskHistory(Task task) {
-        if (history.size() >= CAPACITY) {
-            history.remove(0);
+    public void add(Task task) {
+        int id = task.getId();
+        // linkLast(task) можно продублировать в if/else
+        historyManager.linkLast(task);
+        if (ManageNodeIsRemove.containsKey(id)) {
+            historyManager.removeNode(ManageNodeIsRemove.get(id));
         }
-        history.add(task);
+        ManageNodeIsRemove.put(id, historyManager.tail);
     }
 
     @Override
     public List<Task> getHistory() {
-        return history;
+        return historyManager.getTasks();
+    }
+
+    @Override
+    public void remove(int id) {
+        historyManager.removeNode(ManageNodeIsRemove.get(id));
+        ManageNodeIsRemove.remove(id);
     }
 }
+

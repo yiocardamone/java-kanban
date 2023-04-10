@@ -53,7 +53,7 @@ public class InMemoryTaskManager implements TaskManager {
         Task task = null;
         if (tasks.containsKey(id)) {
             task = tasks.get(id);
-            historyManager.addTaskHistory(task);
+            historyManager.add(task);
         }
         return task;
     }
@@ -63,7 +63,7 @@ public class InMemoryTaskManager implements TaskManager {
         Subtask subtask = null;
         if (subtasks.containsKey(id)) {
             subtask = subtasks.get(id);
-            historyManager.addTaskHistory(subtask);
+            historyManager.add(subtask);
         }
         return subtask;
     }
@@ -73,7 +73,7 @@ public class InMemoryTaskManager implements TaskManager {
         Epic epic = null;
         if (epics.containsKey(id)) {
             epic = epics.get(id);
-            historyManager.addTaskHistory(epic);
+            historyManager.add(epic);
         }
         return epic;
     }
@@ -155,15 +155,21 @@ public class InMemoryTaskManager implements TaskManager {
     @Override
     public void removeTask(int id) {
         tasks.remove(id);
+        historyManager.remove(id);
     }
 
     @Override
     public void removeEpic(int id) {
         if (epics.containsKey(id)) {
-            for (int idSub : epics.get(id).getSubtaskIds()) {
-                removeSubtask(idSub);
+            var epic = epics.get(id);
+
+            for (int idSub : epic.getSubtaskIds()) {
+                subtasks.remove(idSub);
+                historyManager.remove(idSub);
             }
+
             epics.remove(id);
+            historyManager.remove(id);
         }
     }
 
@@ -171,10 +177,10 @@ public class InMemoryTaskManager implements TaskManager {
     public void removeSubtask(int id) {
         if (subtasks.containsKey(id)) {
             int epicId = subtasks.get(id).getEpicId();
-
             epics.get(epicId).getSubtaskIds().remove(Integer.valueOf(id));
             subtasks.remove(id);
             updateEpicStatus(epicId);
+            historyManager.remove(id);
         }
     }
 
