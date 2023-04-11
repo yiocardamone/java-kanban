@@ -9,11 +9,22 @@ public class Task {
     private String description;
     private Status status;
 
-    public Task(String name, String description, Status stage) {
+    public Task(String name, String description) {
         this.name = name;
         this.description = description;
-        this.status = stage;
+        this.status = Status.NEW;
     }
+
+
+    /*
+        Сделал поле id статическим, и проверил, что метод увеличивает его значение,
+        после этого список просмотренных задач стал заполняться некорректно.
+        Подскажите, может я не учел чего-то?
+
+    private int generateId() {
+        return ++id;
+    }
+    */
 
     public int getId() {
         return id;

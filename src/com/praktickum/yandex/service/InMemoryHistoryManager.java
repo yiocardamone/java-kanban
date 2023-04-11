@@ -22,11 +22,13 @@ public class InMemoryHistoryManager implements HistoryManager {
     public void add(Task task) {
         int id = task.getId();
         // linkLast(task) можно продублировать в if/else
-        historyManager.linkLast(task);
+        Node<Task> lastNode = historyManager.linkLast(task);
+
         if (ManageNodeIsRemove.containsKey(id)) {
             historyManager.removeNode(ManageNodeIsRemove.get(id));
         }
-        ManageNodeIsRemove.put(id, historyManager.tail);
+
+        ManageNodeIsRemove.put(id, lastNode);
     }
 
     @Override
