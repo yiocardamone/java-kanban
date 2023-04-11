@@ -14,9 +14,19 @@ public class InMemoryTaskManager implements TaskManager {
 
     private final HistoryManager historyManager = Managers.getDefaultHistory();
 
+    private int generateId() {
+        return ++identifier;
+    }
+
     @Override
     public List<Task> getHistory() {
         return historyManager.getHistory();
+    }
+
+    @Override
+    public void printHistory() {
+        historyManager.getHistory().forEach(System.out::println);
+        System.out.println();
     }
 
     @Override
@@ -81,7 +91,7 @@ public class InMemoryTaskManager implements TaskManager {
     @Override
     public void addNewTask(Task task) {
         if (task != null) {
-            task.setId(++identifier);
+            task.setId(generateId());
             tasks.put(identifier, task);
         }
     }
@@ -89,7 +99,7 @@ public class InMemoryTaskManager implements TaskManager {
     @Override
     public void addNewEpic(Epic epic) {
         if (epic != null) {
-            epic.setId(++identifier);
+            epic.setId(generateId());
             epics.put(identifier, epic);
         }
     }
@@ -99,7 +109,7 @@ public class InMemoryTaskManager implements TaskManager {
         if (subtask != null) {
             int epicId = subtask.getEpicId();
             if (epics.get(epicId) != null) {
-                subtask.setId(++identifier);
+                subtask.setId(generateId());
                 epics.get(epicId).addSubtaskIds(identifier);
                 subtasks.put(identifier, subtask);
                 updateEpicStatus(epicId);

@@ -3,23 +3,26 @@ package com.praktickum.yandex.service;
 import com.praktickum.yandex.model.Task;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class CustomLinkedList {
 
-    Node<Task> head;
-    Node<Task> tail;
+    private Node<Task> head;
+    private Node<Task> tail;
 
-    public void linkLast(Task task) {
+    public Node<Task> linkLast(Task task) {
+
+        Node<Task> newNode = new Node<>(task, null, tail);
 
         if (tail != null) {
-            Node<Task> previous = tail;
-            tail.next = new Node<>(task, null, previous);
-            tail = tail.next;
+            tail.next = newNode;
         } else {
-            tail = new Node<>(task, null, null);
-            head = tail;
+            head = newNode;
         }
+        tail = newNode;
+
+        return tail;
     }
 
     public List<Task> getTasks() {
@@ -32,11 +35,13 @@ public class CustomLinkedList {
             head = head.next;
         }
 
+        Collections.reverse(arrayHistory);
         return arrayHistory;
     }
 
     public void removeNode(Node<Task> node) {
 
+        // Не уверен, что нужна проверка на null.
         if (node == null) {
             return;
         }
