@@ -1,9 +1,8 @@
-package com.praktickum.yandex.service;
+package com.praktickum.yandex.service.historyManagers;
 
 import com.praktickum.yandex.model.Task;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 public class CustomLinkedList {
@@ -35,7 +34,6 @@ public class CustomLinkedList {
             head = head.next;
         }
 
-        Collections.reverse(arrayHistory);
         return arrayHistory;
     }
 

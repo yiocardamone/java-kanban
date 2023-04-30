@@ -1,6 +1,7 @@
 package com.praktickum.yandex.model;
 
-import com.praktickum.yandex.Status;
+import com.praktickum.yandex.model.enums.Status;
+import com.praktickum.yandex.model.enums.TaskType;
 
 public class Task {
     private int id;
@@ -9,22 +10,15 @@ public class Task {
     private String description;
     private Status status;
 
-    public Task(String name, String description) {
+    public Task(String name, String description, Status status) {
         this.name = name;
         this.description = description;
-        this.status = Status.NEW;
+        this.status = status;
     }
 
-
-    /*
-        Сделал поле id статическим, и проверил, что метод увеличивает его значение,
-        после этого список просмотренных задач стал заполняться некорректно.
-        Подскажите, может я не учел чего-то?
-
-    private int generateId() {
-        return ++id;
+    public TaskType getType() {
+        return TaskType.TASK;
     }
-    */
 
     public int getId() {
         return id;
@@ -60,11 +54,10 @@ public class Task {
 
     @Override
     public String toString() {
-        return "Task{" +
-                "id=" + id +
-                ", name='" + name + '\'' +
-                ", description='" + description + '\'' +
-                ", stage=" + status +
-                '}';
+        return id + ","
+                + getType() + ","
+                + name + ","
+                + status + ","
+                + description;
     }
 }

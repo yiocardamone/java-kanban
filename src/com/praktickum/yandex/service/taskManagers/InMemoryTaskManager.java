@@ -1,21 +1,28 @@
-package com.praktickum.yandex.service;
+package com.praktickum.yandex.service.taskManagers;
 
-import com.praktickum.yandex.Status;
+import com.praktickum.yandex.model.enums.Status;
 import com.praktickum.yandex.model.*;
+import com.praktickum.yandex.service.Managers;
+import com.praktickum.yandex.service.historyManagers.HistoryManager;
 
 import java.util.*;
 
 public class InMemoryTaskManager implements TaskManager {
-    private int identifier = 0;
+    public int identifier = 0;
 
     private final Map<Integer, Task> tasks = new HashMap<>();
     private final Map<Integer, Epic> epics = new HashMap<>();
     private final Map<Integer, Subtask> subtasks = new HashMap<>();
 
-    private final HistoryManager historyManager = Managers.getDefaultHistory();
+    protected static final HistoryManager historyManager = Managers.getDefaultHistory();
 
     private int generateId() {
         return ++identifier;
+    }
+
+    @Override
+    public void setIds(int id) {
+        identifier = id;
     }
 
     @Override
@@ -26,22 +33,21 @@ public class InMemoryTaskManager implements TaskManager {
     @Override
     public void printHistory() {
         historyManager.getHistory().forEach(System.out::println);
-        System.out.println();
     }
 
     @Override
-    public List<Task> getTasks() {
-        return new ArrayList<>(tasks.values());
+    public Map<Integer, Task> getTasks() {
+        return tasks;
     }
 
     @Override
-    public List<Subtask> getSubtasks() {
-        return new ArrayList<>(subtasks.values());
+    public Map<Integer, Subtask> getSubtasks() {
+        return subtasks;
     }
 
     @Override
-    public List<Epic> getEpics() {
-        return new ArrayList<>(epics.values());
+    public Map<Integer, Epic> getEpics() {
+        return epics;
     }
 
 

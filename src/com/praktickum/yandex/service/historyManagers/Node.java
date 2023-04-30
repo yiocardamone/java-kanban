@@ -1,4 +1,4 @@
-package com.praktickum.yandex.service;
+package com.praktickum.yandex.service.historyManagers;
 
 public class Node<V> {
     public V data;

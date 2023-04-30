@@ -1,10 +1,11 @@
-package com.praktickum.yandex.service;
+package com.praktickum.yandex.service.taskManagers;
 
 import com.praktickum.yandex.model.Epic;
 import com.praktickum.yandex.model.Subtask;
 import com.praktickum.yandex.model.Task;
 
 import java.util.List;
+import java.util.Map;
 
 public interface TaskManager {
 
@@ -12,11 +13,13 @@ public interface TaskManager {
 
     void printHistory();
 
-    List<Task> getTasks();
+    void setIds(int id);
 
-    List<Subtask> getSubtasks();
+    Map<Integer, Task> getTasks();
 
-    List<Epic> getEpics();
+    Map<Integer, Subtask> getSubtasks();
+
+    Map<Integer, Epic> getEpics();
 
     List<Subtask> getEpicSubtasks(int epicId);
 
