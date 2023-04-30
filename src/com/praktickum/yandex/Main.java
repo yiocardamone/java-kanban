@@ -3,7 +3,8 @@ package com.praktickum.yandex;
 import com.praktickum.yandex.model.Epic;
 import com.praktickum.yandex.model.Subtask;
 import com.praktickum.yandex.model.Task;
-import com.praktickum.yandex.service.TaskManager;
+import com.praktickum.yandex.model.enums.Status;
+import com.praktickum.yandex.service.taskManagers.TaskManager;
 import com.praktickum.yandex.service.Managers;
 
 public class Main {
@@ -11,15 +12,15 @@ public class Main {
     public static void main(String[] args) {
         TaskManager inMemoryTaskManager = Managers.getDefault();
 
-        inMemoryTaskManager.addNewTask(new Task("Задача 1", "Описание задачи 1"));
-        inMemoryTaskManager.addNewTask(new Task("Задача 2", "Описание задачи 2"));
+        inMemoryTaskManager.addNewTask(new Task("Задача 1", "Описание задачи 1", Status.NEW));
+        inMemoryTaskManager.addNewTask(new Task("Задача 2", "Описание задачи 2", Status.NEW));
 
-        inMemoryTaskManager.addNewEpic(new Epic("Эпик 1", "Описание эпика 1"));
-        inMemoryTaskManager.addNewSubtask(new Subtask("Подзадача 1", "Описание подзадачи 1", 3));
-        inMemoryTaskManager.addNewSubtask(new Subtask("Подзадача 2", "Описание подзадачи 2", 3));
-        inMemoryTaskManager.addNewSubtask(new Subtask("Подзадача 3", "Описание подзадачи 3", 3));
+        inMemoryTaskManager.addNewEpic(new Epic("Эпик 1", "Описание эпика 1", Status.NEW));
+        inMemoryTaskManager.addNewSubtask(new Subtask("Подзадача 1", "Описание подзадачи 1", Status.NEW,3));
+        inMemoryTaskManager.addNewSubtask(new Subtask("Подзадача 2", "Описание подзадачи 2", Status.NEW,3));
+        inMemoryTaskManager.addNewSubtask(new Subtask("Подзадача 3", "Описание подзадачи 3", Status.NEW,3));
 
-        inMemoryTaskManager.addNewEpic(new Epic("Эпик 2", "Эпик без подзадач"));
+        inMemoryTaskManager.addNewEpic(new Epic("Эпик 2", "Эпик без подзадач", Status.NEW));
 
         inMemoryTaskManager.getTask(1);
         inMemoryTaskManager.getTask(2);
