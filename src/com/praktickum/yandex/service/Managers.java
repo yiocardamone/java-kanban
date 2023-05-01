@@ -6,6 +6,7 @@ import com.praktickum.yandex.service.taskManagers.FileBackedTasksManager;
 import com.praktickum.yandex.service.taskManagers.InMemoryTaskManager;
 import com.praktickum.yandex.service.taskManagers.TaskManager;
 
+import java.nio.file.Path;
 import java.nio.file.Paths;
 
 public class Managers {
@@ -17,7 +18,7 @@ public class Managers {
         return new InMemoryHistoryManager();
     }
 
-    public static FileBackedTasksManager getDefaultFileBackedManager() {
-        return new FileBackedTasksManager(Paths.get("src/resources/results.csv"));
+    public static FileBackedTasksManager getDefaultFileBackedManager(Path filePathDefinition) {
+        return new FileBackedTasksManager(filePathDefinition);
     }
 }

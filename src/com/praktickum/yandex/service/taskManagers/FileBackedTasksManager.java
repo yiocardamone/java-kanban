@@ -3,7 +3,6 @@ package com.praktickum.yandex.service.taskManagers;
 import com.praktickum.yandex.model.Epic;
 import com.praktickum.yandex.model.Subtask;
 import com.praktickum.yandex.model.Task;
-import com.praktickum.yandex.model.enums.Status;
 import com.praktickum.yandex.model.enums.TaskType;
 import com.praktickum.yandex.service.Managers;
 import com.praktickum.yandex.service.taskManagers.exceptions.ManagerSaveException;
@@ -12,13 +11,14 @@ import com.praktickum.yandex.utils.Formatter;
 import java.io.*;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.Map;
 
 /*
     Данный класс реализует TaskManager с учетом сохранения информации в файл.
     Чтобы избежать дублирования кода из InMemoryTaskManager, данный класс расширяет его и переопределяет методы.
  */
-public class FileBackedTasksManager extends InMemoryTaskManager implements TaskManager {
+public class FileBackedTasksManager extends InMemoryTaskManager {
     private static Path filePath;
 
     public FileBackedTasksManager(Path filePathDefinition) {
@@ -26,17 +26,17 @@ public class FileBackedTasksManager extends InMemoryTaskManager implements TaskM
     }
 
     public static void main(String[] args) {
-        TaskManager fileBackedTasksManager = load();
+        TaskManager fileBackedTasksManager = load(Paths.get("src/resources/results.csv"));
 
-        fileBackedTasksManager.addNewTask(new Task("Задача 1", "Описание задачи 1", Status.NEW));
-        fileBackedTasksManager.addNewTask(new Task("Задача 2", "Описание задачи 2", Status.NEW));
+        fileBackedTasksManager.addNewTask(new Task("Задача 1", "Описание задачи 1"));
+        fileBackedTasksManager.addNewTask(new Task("Задача 2", "Описание задачи 2"));
 
-        fileBackedTasksManager.addNewEpic(new Epic("Эпик 1", "Описание эпика 1", Status.NEW));
-        fileBackedTasksManager.addNewSubtask(new Subtask("Подзадача 1", "Описание подзадачи 1", Status.NEW,3));
-        fileBackedTasksManager.addNewSubtask(new Subtask("Подзадача 2", "Описание подзадачи 2", Status.NEW,3));
-        fileBackedTasksManager.addNewSubtask(new Subtask("Подзадача 3", "Описание подзадачи 3", Status.NEW,3));
+        fileBackedTasksManager.addNewEpic(new Epic("Эпик 1", "Описание эпика 1"));
+        fileBackedTasksManager.addNewSubtask(new Subtask("Подзадача 1", "Описание подзадачи 1",3));
+        fileBackedTasksManager.addNewSubtask(new Subtask("Подзадача 2", "Описание подзадачи 2",3));
+        fileBackedTasksManager.addNewSubtask(new Subtask("Подзадача 3", "Описание подзадачи 3",3));
 
-        fileBackedTasksManager.addNewEpic(new Epic("Эпик 2", "Эпик без подзадач", Status.NEW));
+        fileBackedTasksManager.addNewEpic(new Epic("Эпик 2", "Эпик без подзадач"));
 
         fileBackedTasksManager.getTask(1);
         fileBackedTasksManager.getTask(2);
@@ -55,7 +55,7 @@ public class FileBackedTasksManager extends InMemoryTaskManager implements TaskM
     }
 
     // сохранение в файл
-    public void save() {
+    private void save() {
         try (BufferedReader br = new BufferedReader(new FileReader(filePath.toFile()));
              BufferedWriter bw = new BufferedWriter(new FileWriter(filePath.toFile()))) {
 
@@ -80,8 +80,8 @@ public class FileBackedTasksManager extends InMemoryTaskManager implements TaskM
     }
 
     // выгрузить объекты из файла
-    public static FileBackedTasksManager load() { // Убрал параметр Path filePathDefinition, так как инициализация происходит в конструкторе, а этот метод статический.
-        FileBackedTasksManager fileBackedTasksManager = Managers.getDefaultFileBackedManager();
+    public static FileBackedTasksManager load(Path filePathDefinition) {
+        FileBackedTasksManager fileBackedTasksManager = Managers.getDefaultFileBackedManager(filePathDefinition);
 
         try { // то есть полю filePath было присвоено значение в момент создания объекта класса FileBackedTasksManager в классе Managers.
             String fileName = Files.readString(filePath);

@@ -68,14 +68,17 @@ public class Formatter {
 
         switch (type) {
             case TASK:
-                task = new Task(name, description, stage);
+                task = new Task(name, description);
+                task.setStatus(stage);
                 break;
             case SUBTASK:
                 int epicId = Integer.parseInt(lineFieldsTask[5]);
-                task = new Subtask(name, description, stage, epicId);
+                task = new Subtask(name, description, epicId);
+                task.setStatus(stage);
                 break;
             case EPIC:
-                task = new Epic(name, description, stage);
+                task = new Epic(name, description);
+                task.setStatus(stage);
                 break;
         }
 

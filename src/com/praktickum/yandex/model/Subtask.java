@@ -7,14 +7,10 @@ public class Subtask extends Task {
 
     private final int epicId;
 
-    public Subtask(String name, String description, Status status, int epicId) {
-        super(name, description, status);
+    public Subtask(String name, String description, int epicId) {
+        super(name, description);
+        taskType = TaskType.SUBTASK;
         this.epicId = epicId;
-    }
-
-    @Override
-    public TaskType getType() {
-        return TaskType.SUBTASK;
     }
 
     public int getEpicId() {

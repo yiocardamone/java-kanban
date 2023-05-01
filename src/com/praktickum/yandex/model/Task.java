@@ -9,16 +9,15 @@ public class Task {
     private String name;
     private String description;
     private Status status;
+    protected TaskType taskType;
 
-    public Task(String name, String description, Status status) {
+    public Task(String name, String description) {
         this.name = name;
         this.description = description;
-        this.status = status;
+        this.status = Status.NEW;
+        taskType = TaskType.TASK;
     }
 
-    public TaskType getType() {
-        return TaskType.TASK;
-    }
 
     public int getId() {
         return id;
@@ -55,7 +54,7 @@ public class Task {
     @Override
     public String toString() {
         return id + ","
-                + getType() + ","
+                + taskType + ","
                 + name + ","
                 + status + ","
                 + description;

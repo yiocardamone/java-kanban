@@ -10,13 +10,9 @@ public class Epic extends Task {
 
     private final List<Integer> subtaskIds = new ArrayList<>();
 
-    public Epic(String name, String description, Status status) {
-        super(name, description, status);
-    }
-
-    @Override
-    public TaskType getType() {
-        return TaskType.EPIC;
+    public Epic(String name, String description) {
+        super(name, description);
+        taskType = TaskType.EPIC;
     }
 
     public List<Integer> getSubtaskIds() {
