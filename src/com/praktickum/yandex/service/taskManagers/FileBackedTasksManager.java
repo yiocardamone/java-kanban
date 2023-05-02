@@ -26,15 +26,23 @@ public class FileBackedTasksManager extends InMemoryTaskManager {
     }
 
     public static void main(String[] args) {
+        Path file = Paths.get("src/resources/results.csv");
+        Path testFile;
+        try {
+            testFile = Files.createFile(file);
+        } catch (IOException ignored) {
+
+        }
+
         TaskManager fileBackedTasksManager = load(Paths.get("src/resources/results.csv"));
 
         fileBackedTasksManager.addNewTask(new Task("Задача 1", "Описание задачи 1"));
         fileBackedTasksManager.addNewTask(new Task("Задача 2", "Описание задачи 2"));
 
         fileBackedTasksManager.addNewEpic(new Epic("Эпик 1", "Описание эпика 1"));
-        fileBackedTasksManager.addNewSubtask(new Subtask("Подзадача 1", "Описание подзадачи 1",3));
-        fileBackedTasksManager.addNewSubtask(new Subtask("Подзадача 2", "Описание подзадачи 2",3));
-        fileBackedTasksManager.addNewSubtask(new Subtask("Подзадача 3", "Описание подзадачи 3",3));
+        fileBackedTasksManager.addNewSubtask(new Subtask("Подзадача 1", "Описание подзадачи 1", 3));
+        fileBackedTasksManager.addNewSubtask(new Subtask("Подзадача 2", "Описание подзадачи 2", 3));
+        fileBackedTasksManager.addNewSubtask(new Subtask("Подзадача 3", "Описание подзадачи 3", 3));
 
         fileBackedTasksManager.addNewEpic(new Epic("Эпик 2", "Эпик без подзадач"));
 

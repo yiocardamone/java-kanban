@@ -1,5 +1,0 @@
-id,type,name,status,description,epic
-2,TASK,Задача 2,NEW,Описание задачи 2
-7,EPIC,Эпик 2,NEW,Эпик без подзадач
-
-2,7,
