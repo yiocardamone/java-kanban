@@ -25,16 +25,18 @@ public class FileBackedTasksManager extends InMemoryTaskManager {
         filePath = filePathDefinition;
     }
 
-    public static void main(String[] args) {
-        Path file = Paths.get("src/resources/results.csv");
-        Path testFile;
+    private static Path fileExistenceCheck(Path filePathDefinition) {
         try {
-            testFile = Files.createFile(file);
+            Files.createFile(filePathDefinition);
         } catch (IOException ignored) {
 
         }
+        return filePathDefinition;
+    }
 
-        TaskManager fileBackedTasksManager = load(Paths.get("src/resources/results.csv"));
+    public static void main(String[] args) {
+        Path file = Paths.get("src/resources/results.csv");
+        TaskManager fileBackedTasksManager = load(fileExistenceCheck(file));
 
         fileBackedTasksManager.addNewTask(new Task("Задача 1", "Описание задачи 1"));
         fileBackedTasksManager.addNewTask(new Task("Задача 2", "Описание задачи 2"));
