@@ -59,8 +59,6 @@ public class Formatter {
             } else if (epic != null) {
                 result.append(epic.toString()).append("\n");
             }
-//
-//            InMemoryTaskManager.historyManager.remove(id);
         }
 
         return result.toString();

@@ -56,7 +56,7 @@ public class FileBackedTasksManager extends InMemoryTaskManager {
         fileBackedTasksManager.getEpic(7);
 
         fileBackedTasksManager.removeTask(1);
-        fileBackedTasksManager.removeEpic(3);
+        //fileBackedTasksManager.removeEpic(3);
     }
 
 
@@ -166,17 +166,17 @@ public class FileBackedTasksManager extends InMemoryTaskManager {
             if (indefiniteTask.getClass() == Task.class) {
 
                 Task oldTask = (Task) indefiniteTask;
-                tasks.put(oldTask.getId(), (Task) indefiniteTask);
+                tasks.put(oldTask.getId(), oldTask);
 
             } else if (indefiniteTask.getClass() == Subtask.class) {
 
                 Subtask oldTask = (Subtask) indefiniteTask;
-                subtasks.put(oldTask.getId(), (Subtask) indefiniteTask);
+                subtasks.put(oldTask.getId(), oldTask);
 
             } else if (indefiniteTask.getClass() == Epic.class) {
 
                 Epic oldTask = (Epic) indefiniteTask;
-                epics.put(oldTask.getId(), (Epic) indefiniteTask);
+                epics.put(oldTask.getId(), oldTask);
 
             }
         }
