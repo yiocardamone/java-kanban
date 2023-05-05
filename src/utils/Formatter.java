@@ -6,7 +6,12 @@ import managers.HistoryManager;
 
 import java.util.*;
 
-public class Formatter {
+public final class Formatter {
+
+    private Formatter() {
+
+    }
+
     // Преобразование истории в строку.
     public static String historyToString(HistoryManager history) {
 

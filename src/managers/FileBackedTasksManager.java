@@ -4,6 +4,7 @@ import tasks.Task;
 import tasks.Subtask;
 import tasks.Epic;
 import tasks.TaskType;
+import utils.AppConfigValidator;
 import utils.Formatter;
 import exceptions.ManagerSaveException;
 
@@ -20,18 +21,9 @@ public class FileBackedTasksManager extends InMemoryTaskManager {
         filePath = filePathDefinition;
     }
 
-    private static Path fileExistenceCheck(Path filePathDefinition) {
-        try {
-            Files.createFile(filePathDefinition);
-        } catch (IOException ignored) {
-
-        }
-        return filePathDefinition;
-    }
-
     public static void main(String[] args) {
         Path file = Paths.get("src/resources/results.csv");
-        TaskManager fileBackedTasksManager = load(fileExistenceCheck(file));
+        TaskManager fileBackedTasksManager = load(AppConfigValidator.fileExistenceCheck(file));
 
         fileBackedTasksManager.addNewTask(new Task("Задача 1", "Описание задачи 1"));
         fileBackedTasksManager.addNewTask(new Task("Задача 2", "Описание задачи 2"));
@@ -98,7 +90,7 @@ public class FileBackedTasksManager extends InMemoryTaskManager {
 
             final int FIRST_TASK = 1;
             final int LAST_TASK = lines.length - 2;
-            String[] SAVED_HISTORY = lines[lines.length - 1].split(",");
+            final String[] SAVED_HISTORY = lines[lines.length - 1].split(",");
 
             if (fileName.isBlank()) { // вернет true, если строка - null, "" или "  "
                 Writer fileWriter = new FileWriter(String.valueOf(filePath)); // без параметра true пересоздаст файл.
