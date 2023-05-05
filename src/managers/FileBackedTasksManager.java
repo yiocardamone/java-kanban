@@ -56,7 +56,7 @@ public class FileBackedTasksManager extends InMemoryTaskManager {
         fileBackedTasksManager.getEpic(7);
 
         fileBackedTasksManager.removeTask(1);
-        //fileBackedTasksManager.removeEpic(3);
+        fileBackedTasksManager.removeEpic(3);
     }
 
 

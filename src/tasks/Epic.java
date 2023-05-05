@@ -14,7 +14,7 @@ public class Epic extends Task {
 
     public Epic(int id, String name, String description, TaskStatus taskStatus) {
         super(id, name, description, taskStatus);
-        taskType = TaskType.SUBTASK;
+        taskType = TaskType.EPIC;
     }
 
     // не забыть рассмотреть этот момент.
