@@ -7,12 +7,12 @@ import java.util.List;
 import java.util.Map;
 
 public class InMemoryHistoryManager implements HistoryManager {
-    private final CustomLinkedList historyManager;
+    private final CustomLinkedList customLinkedList;
     private final Map<Integer, Node<Task>> ManageNodeIsRemove;
 
     public InMemoryHistoryManager() {
 
-        historyManager = new CustomLinkedList();
+        customLinkedList = new CustomLinkedList();
         ManageNodeIsRemove = new HashMap<>();
 
     }
@@ -21,10 +21,10 @@ public class InMemoryHistoryManager implements HistoryManager {
     public void add(Task task) {
         int id = task.getId();
         // linkLast(task) можно продублировать в if/else
-        Node<Task> lastNode = historyManager.linkLast(task);
+        Node<Task> lastNode = customLinkedList.linkLast(task);
 
         if (ManageNodeIsRemove.containsKey(id)) {
-            historyManager.removeNode(ManageNodeIsRemove.get(id));
+            customLinkedList.removeNode(ManageNodeIsRemove.get(id));
         }
 
         ManageNodeIsRemove.put(id, lastNode);
@@ -32,12 +32,12 @@ public class InMemoryHistoryManager implements HistoryManager {
 
     @Override
     public List<Task> getHistory() {
-        return historyManager.getTasks();
+        return customLinkedList.getTasks();
     }
 
     @Override
     public void remove(int id) {
-        historyManager.removeNode(ManageNodeIsRemove.get(id));
+        customLinkedList.removeNode(ManageNodeIsRemove.get(id));
         ManageNodeIsRemove.remove(id);
     }
 
