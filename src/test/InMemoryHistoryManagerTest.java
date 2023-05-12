@@ -47,7 +47,6 @@ class InMemoryHistoryManagerTest {
         manager.clear();
 
         assertEquals(emptyList, manager.getHistory());
-
     }
 
     @Test
@@ -59,7 +58,6 @@ class InMemoryHistoryManagerTest {
         manager.remove(oneTaskLeft.getId());
 
         assertEquals(List.of(twoLeft, allTasksCreated), manager.getHistory());
-
     }
 
     @Test
@@ -78,7 +76,6 @@ class InMemoryHistoryManagerTest {
         manager.add(allTasksCreated);
 
         assertEquals(List.of(twoLeft, oneTaskLeft, allTasksCreated), manager.getHistory());
-
     }
 
     @Test
@@ -92,6 +89,5 @@ class InMemoryHistoryManagerTest {
         manager.remove(9);
 
         assertEquals(List.of(twoLeft, oneTaskLeft, allTasksCreated), manager.getHistory());
-
     }
 }

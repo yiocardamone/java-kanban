@@ -38,7 +38,6 @@ public class InMemoryTasksManager implements TaskManager {
         historyManager.getHistory().forEach(System.out::println);
     }
 
-    // Получение всех задач, подзадач, эпиков и подзадач выбранного эпика.
     @Override
     public Map<Integer, Task> getTasks() {
         return tasks;
@@ -68,7 +67,6 @@ public class InMemoryTasksManager implements TaskManager {
         return null;
     }
 
-    // Получение одного элемента из множества.
     @Override
     public Task getTask(int id) {
         Task task = tasks.get(id);
@@ -97,7 +95,6 @@ public class InMemoryTasksManager implements TaskManager {
         return epic;
     }
 
-    // Добавление нового элемента в множество.
     @Override
     public Task addNewTask(Task task) {
         if (task != null && timePriority.validateTask(task)) {
@@ -135,7 +132,6 @@ public class InMemoryTasksManager implements TaskManager {
         return epic;
     }
 
-    //обновляет задачу, если задача с таким id есть и если новые временнЫе параметры позволяют.
     @Override
     public void updateTask(Task task) {
         if (task != null && tasks.containsKey(task.getId())) {
@@ -212,8 +208,7 @@ public class InMemoryTasksManager implements TaskManager {
 
     @Override
     public void updateEpicTime(int epicId) {
-        // (подзадача с несуществующим id не добавится, из-за встроенной проверки)
-        Epic currentEpic = epics.get(epicId); // получение null исключено, из-за встроенных проверок в вызывающих методах.
+        Epic currentEpic = epics.get(epicId);
 
         List<Subtask> validSubtasks = currentEpic.getSubtaskIds().stream()
                 .map(subtasks::get)
@@ -230,12 +225,11 @@ public class InMemoryTasksManager implements TaskManager {
                 .mapToInt(Subtask::getDuration)
                 .sum();
 
-        currentEpic.setStartTime(startTime.orElse(Instant.MIN)); // исправлена ошибка в методе toString, в Formatter, из-за вызова метода getEndTime;
+        currentEpic.setStartTime(startTime.orElse(Instant.MIN));
         currentEpic.setEndTime(endTime.orElse(Instant.MIN));
         currentEpic.setDuration(duration);
     }
 
-    // Удаление задачи из хэш-таблицы и истории по идентификатору.
     @Override
     public void removeTask(int id) {
         timePriority.removeTask(tasks.get(id));
@@ -252,7 +246,7 @@ public class InMemoryTasksManager implements TaskManager {
             timePriority.removeTask(subtasks.get(id));
             subtasks.remove(id);
             updateEpicFromSubtasks(epicId);
-            historyManager.remove(id); // если я не вызывал метод getSubtask, подзадачи не будет в истории.
+            historyManager.remove(id);
         }
     }
 
@@ -272,7 +266,6 @@ public class InMemoryTasksManager implements TaskManager {
         }
     }
 
-    // Удалить все задачи из хэш-таблиц.
     @Override
     public void deleteTasks() {
         for (Task task : tasks.values()) {

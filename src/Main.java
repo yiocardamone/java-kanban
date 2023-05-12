@@ -39,16 +39,16 @@ public class Main {
         fileBackedTasksManager.getSubtask(6);
         fileBackedTasksManager.getEpic(7);
 
-
         for (Task task : fileBackedTasksManager.timePriority.getPrioritizedTasks()) {
             System.out.print(task.getStartTime() + "      ");
         }
-        String print = "Время завершения 1 задачи в приоритетном списке" + fileBackedTasksManager.getTask(1).getEndTime();
+
+        String print = "Время завершения 1 задачи в приоритетном списке: " + fileBackedTasksManager.getTask(1).getEndTime();
         System.out.printf("%n%s", print);
 
-        //fileBackedTasksManager.removeTask(1);
-        //fileBackedTasksManager.removeEpic(3);
+        fileBackedTasksManager.removeTask(1);
+        fileBackedTasksManager.removeEpic(3);
 
-        //FileBackedTasksManager fileBackedTasksManager2 = FileBackedTasksManager.load(file);
+        FileBackedTasksManager loadsFile = FileBackedTasksManager.load(file);
     }
 }

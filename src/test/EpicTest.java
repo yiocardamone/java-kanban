@@ -14,8 +14,8 @@ import java.time.Instant;
 import static org.junit.jupiter.api.Assertions.*;
 
 class EpicTest {
-    private static TaskManager inMemoryTaskManager;
-    private static Epic firstEpic;
+    private TaskManager inMemoryTaskManager;
+    private Epic firstEpic;
 
     @BeforeEach
     public void beforeEach() {
@@ -24,7 +24,6 @@ class EpicTest {
         firstEpic = inMemoryTaskManager.addNewEpic(new Epic("Эпик 1", "Описание эпика 1"));
         inMemoryTaskManager.addNewSubtask(new Subtask("Подзадача 1", "Описание подзадачи 1", firstEpic.getId()));
         inMemoryTaskManager.addNewSubtask(new Subtask("Подзадача 2", "Описание подзадачи 2", firstEpic.getId()));
-
     }
 
     @Test
@@ -41,7 +40,6 @@ class EpicTest {
 
     @Test
     public void epicStatusWithOnlyCompletedSubtasks() {
-        // int id, String name, String description, TaskStatus taskStatus, int epicId, Instant startTime, int duration
         inMemoryTaskManager.updateSubtask(new Subtask(2, "Подзадача 1", "Описание подзадачи 1", TaskStatus.DONE, firstEpic.getId(), Instant.now(), 30));
         inMemoryTaskManager.updateSubtask(new Subtask(3, "Подзадача 2", "Описание подзадачи 2", TaskStatus.DONE, firstEpic.getId(), Instant.now().plusSeconds(3000), 30));
 

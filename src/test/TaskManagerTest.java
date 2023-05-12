@@ -131,7 +131,6 @@ abstract class TasksManagerTest<T extends TaskManager> {
     @Test
     public void updateTaskTest() {
         Task task = manager.addNewTask(verifiableTask());
-        //int id, String name, String description, TaskStatus taskStatus, Instant startTime, int duration
         manager.updateTask(new Task(task.getId(), "Задача", "Описание задачи", TaskStatus.NEW, Instant.now(), 30));
 
         assertNotNull(manager.getTasks().get(task.getId()));
@@ -141,7 +140,6 @@ abstract class TasksManagerTest<T extends TaskManager> {
     public void updateSubtaskTest() {
         Epic epic = manager.addNewEpic(verifiableEpic());
         Subtask subtask = manager.addNewSubtask(verifiableSubtask(epic));
-        //int id, String name, String description, TaskStatus taskStatus, int epicId, Instant startTime, int duration
         manager.updateSubtask(new Subtask(subtask.getId(), "Подзадача 1", "Описание подзадачи 1", TaskStatus.DONE, epic.getId(), Instant.now(), 30));
 
         assertNotNull(manager.getSubtasks().get(subtask.getId()));
@@ -197,7 +195,6 @@ abstract class TasksManagerTest<T extends TaskManager> {
         assertEquals(manager.getSubtasks().size(), 0);
     }
 
-    // Проверяется работа и удаления истории и удаления списка приоритетных задач.
     @Test
     public void deleteEpicsTest() {
         Epic epic = manager.addNewEpic(verifiableEpic());

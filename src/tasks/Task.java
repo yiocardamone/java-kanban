@@ -1,8 +1,8 @@
 package tasks;
 
+import java.util.Objects;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
-import java.util.Objects;
 
 public class Task {
     private int id;
@@ -10,12 +10,11 @@ public class Task {
     private String description;
     private TaskStatus taskStatus;
     private Instant startTime;
-    private int duration; // минуты.
+    private int duration;
     private Instant endTime;
 
     protected TaskType taskType;
 
-    // Конструктор необходимый при первоначальном создании объекта задачи.
     public Task(String name, String description) {
         this.name = name;
         this.description = description;
@@ -23,10 +22,9 @@ public class Task {
 
         taskStatus = TaskStatus.NEW;
         startTime = Instant.now();
-        taskType = TaskType.TASK; // меняется в наследниках.
+        taskType = TaskType.TASK;
     }
 
-    // Конструктор используемый при обновлении уже существующей задачи. (24:27 вебинар)
     public Task(int id, String name, String description, TaskStatus taskStatus, Instant startTime, int duration) {
         this.id = id;
         this.name = name;
@@ -81,12 +79,12 @@ public class Task {
     }
 
     public Instant getEndTime() {
-        final byte SECONDS_IN_ONE_MINUTE = 60;
-        return startTime.plusSeconds(duration * SECONDS_IN_ONE_MINUTE);
+        byte secondsInOneMinute = 60;
+        return startTime.plusSeconds(duration * secondsInOneMinute);
     }
 
     public void setEndTime(Instant endTime) {
-        this.endTime = startTime;
+        this.endTime = endTime;
     }
 
     public int getDuration() {

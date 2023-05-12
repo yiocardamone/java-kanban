@@ -13,7 +13,6 @@ public final class Formatter {
 
     }
 
-    // Преобразование истории в строку.
     public static String historyToString(HistoryManager history) {
 
         StringBuilder sb = new StringBuilder();
@@ -25,7 +24,6 @@ public final class Formatter {
 
     }
 
-    // Получение истории из строки.
     public static List<Integer> historyFromString(String identifiers) {
 
         List<Integer> history = new ArrayList<>();
@@ -37,10 +35,6 @@ public final class Formatter {
 
     }
 
-    // Преобразование списка всех видов задач в строку.
-    // После вызова любого из методов манипуляции со списком
-    // вызывается метод save, который затем вызывает этот метод.
-    // Строка формируется на основе всех объектов.
     public static String tasksToString(TaskManager tasksManager) {
         Set<Integer> allTasks = new TreeSet<>();
         StringBuilder result = new StringBuilder();
@@ -70,9 +64,8 @@ public final class Formatter {
         return result.toString();
     }
 
-    // Метод создания задачи из строки.
     public static Task taskFromString(String taskFromCsvFile) {
-        Task task = null;
+        Task task;
 
         String[] lineFieldsTask = taskFromCsvFile.split(",");
 
@@ -85,7 +78,6 @@ public final class Formatter {
         int duration = Integer.parseInt(lineFieldsTask[6]);
         Instant endTime = Instant.parse(lineFieldsTask[7]);
 
-        // Использую второй конструктор - int id, String name, String description, TaskStatus taskStatus, Instant startTime, int duration
         switch (type) {
             case TASK:
                 task = new Task(id, name, description, taskStatus, startTime, duration);
@@ -102,6 +94,8 @@ public final class Formatter {
                 task.setDuration(duration);
                 task.setEndTime(endTime);
                 break;
+            default:
+                throw new UnsupportedOperationException("enum '" + type + "' does not exist");
         }
 
         return task;

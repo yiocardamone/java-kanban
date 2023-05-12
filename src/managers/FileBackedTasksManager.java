@@ -18,14 +18,13 @@ public class FileBackedTasksManager extends InMemoryTasksManager {
         filePath = filePathDefinition;
     }
 
-    // сохранение в файл
     private void save() {
         File file = filePath.toFile();
         try (BufferedWriter bw = new BufferedWriter(new FileWriter(file));
              BufferedReader br = new BufferedReader(new FileReader(file))) {
 
             if (br.readLine() == null) {
-                String header = "id,type,name,status,description, startTime, duration, endTime, epic" + "\n";
+                String header = "id, type, name, status, description, startTime, duration, endTime, epic" + "\n";
                 bw.write(header);
             }
 
@@ -45,7 +44,6 @@ public class FileBackedTasksManager extends InMemoryTasksManager {
         }
     }
 
-    // выгрузить объекты из файла
     public static FileBackedTasksManager load(Path filePathDefinition) {
         FileBackedTasksManager fileBackedTasksManager = Managers.getDefaultFileBackedManager(filePathDefinition);
 
@@ -53,16 +51,16 @@ public class FileBackedTasksManager extends InMemoryTasksManager {
             String fileName = Files.readString(filePath);
             String[] lines = fileName.split("\n");
 
-            final int FIRST_TASK = 1;
-            final int LAST_TASK = lines.length - 2;
-            final String[] SAVED_HISTORY = lines[lines.length - 1].split(",");
+            int firstTask = 1;
+            int lastTask = lines.length - 2;
+            String[] savedHistory = lines[lines.length - 1].split(",");
 
             if (fileName.isBlank()) {
                 return fileBackedTasksManager;
             }
 
             int maxId = 0;
-            for (int i = FIRST_TASK; i < LAST_TASK; i++) {
+            for (int i = firstTask; i < lastTask; i++) {
                 Task task = Formatter.taskFromString(lines[i]);
                 int ids = Integer.parseInt(lines[i].split(",")[0]);
 
@@ -75,8 +73,8 @@ public class FileBackedTasksManager extends InMemoryTasksManager {
             fileBackedTasksManager.identifier = maxId;
 
 
-            if (!SAVED_HISTORY[0].equals("end")) {
-                for (String line : SAVED_HISTORY) {
+            if (!savedHistory[0].equals("end")) {
+                for (String line : savedHistory) {
                     int id = Integer.parseInt(line);
                     Map<Integer, Task> tasks = fileBackedTasksManager.getTasks();
                     Map<Integer, Subtask> subtasks = fileBackedTasksManager.getSubtasks();
@@ -99,7 +97,6 @@ public class FileBackedTasksManager extends InMemoryTasksManager {
         return fileBackedTasksManager;
     }
 
-    // данный метод участвует только в загрузке задач из файла в оперативную память.
     private void addTaskToHashMap(Task indefiniteTask) {
         if (indefiniteTask != null) {
 
@@ -121,7 +118,6 @@ public class FileBackedTasksManager extends InMemoryTasksManager {
             }
         }
     }
-
 
     @Override
     public Task getTask(int id) {

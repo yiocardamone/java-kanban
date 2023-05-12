@@ -1,6 +1,5 @@
 package managers;
 
-import tasks.Subtask;
 import tasks.Task;
 
 import java.util.ArrayList;
@@ -40,7 +39,6 @@ public class CustomLinkedList {
 
     public void removeNode(Node<Task> node) {
 
-        // Не уверен, что нужна проверка на null.
         if (node == null) {
             return;
         }
@@ -60,7 +58,6 @@ public class CustomLinkedList {
         }
     }
 
-    //---
     public void clear() {
         head = null;
         tail = null;

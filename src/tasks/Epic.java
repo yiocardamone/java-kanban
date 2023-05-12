@@ -13,10 +13,6 @@ public class Epic extends Task {
         taskType = TaskType.EPIC;
     }
 
-    // Для выгрузки статуса из файла использую метод setStatus();
-    // для startTime, endTime, duration также используются отдельные методы.
-
-    // не забыть рассмотреть этот момент.
     public List<Integer> getSubtaskIds() {
         return subtaskIds;
     }
