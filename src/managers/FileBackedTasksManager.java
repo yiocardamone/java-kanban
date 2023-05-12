@@ -3,7 +3,6 @@ package managers;
 import tasks.Task;
 import tasks.Subtask;
 import tasks.Epic;
-import tasks.TaskType;
 import utils.Formatter;
 import exceptions.ManagerSaveException;
 
@@ -12,7 +11,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Map;
 
-public class FileBackedTasksManager extends InMemoryTaskManager {
+public class FileBackedTasksManager extends InMemoryTasksManager {
     private static Path filePath;
 
     public FileBackedTasksManager(Path filePathDefinition) {
@@ -22,11 +21,11 @@ public class FileBackedTasksManager extends InMemoryTaskManager {
     // сохранение в файл
     private void save() {
         File file = filePath.toFile();
-        try (BufferedWriter bw = new BufferedWriter(new FileWriter(file));   // в конструкторе FileWriter, если не указывать вторым параметром true, содержимое csv-файла очистится перед записью.
-             BufferedReader br = new BufferedReader(new FileReader(file))) { // необходимо очистить, так как в методе tasksToString получается обновленная строка со списком всех задач.
+        try (BufferedWriter bw = new BufferedWriter(new FileWriter(file));
+             BufferedReader br = new BufferedReader(new FileReader(file))) {
 
             if (br.readLine() == null) {
-                String header = "id,type,name,status,description,epic" + "\n";
+                String header = "id,type,name,status,description, startTime, duration, endTime, epic" + "\n";
                 bw.write(header);
             }
 
@@ -48,7 +47,6 @@ public class FileBackedTasksManager extends InMemoryTaskManager {
 
     // выгрузить объекты из файла
     public static FileBackedTasksManager load(Path filePathDefinition) {
-        // полю filePathDefinition было присвоено значение в момент создания объекта класса FileBackedTasksManager в классе Managers.
         FileBackedTasksManager fileBackedTasksManager = Managers.getDefaultFileBackedManager(filePathDefinition);
 
         try {
@@ -59,9 +57,7 @@ public class FileBackedTasksManager extends InMemoryTaskManager {
             final int LAST_TASK = lines.length - 2;
             final String[] SAVED_HISTORY = lines[lines.length - 1].split(",");
 
-            if (fileName.isBlank()) { // вернет true, если строка - null, "" или "  "
-                Writer fileWriter = new FileWriter(String.valueOf(filePath)); // без параметра true пересоздаст файл.
-                fileWriter.close();
+            if (fileName.isBlank()) {
                 return fileBackedTasksManager;
             }
 
@@ -69,24 +65,15 @@ public class FileBackedTasksManager extends InMemoryTaskManager {
             for (int i = FIRST_TASK; i < LAST_TASK; i++) {
                 Task task = Formatter.taskFromString(lines[i]);
                 int ids = Integer.parseInt(lines[i].split(",")[0]);
+
                 if (ids > maxId) {
                     maxId = ids;
                 }
 
-                TaskType type = TaskType.valueOf(lines[i].split(",")[1]);
-
-                switch (type) {
-                    case TASK:
-                        fileBackedTasksManager.addTaskToHashMap(task);
-                        break;
-                    case SUBTASK:
-                        fileBackedTasksManager.addTaskToHashMap((Subtask) task);
-                        break;
-                    case EPIC:
-                        fileBackedTasksManager.addTaskToHashMap((Epic) task);
-                        break;
-                }
+                fileBackedTasksManager.addTaskToHashMap(task);
             }
+            fileBackedTasksManager.identifier = maxId;
+
 
             if (!SAVED_HISTORY[0].equals("end")) {
                 for (String line : SAVED_HISTORY) {
@@ -105,12 +92,6 @@ public class FileBackedTasksManager extends InMemoryTaskManager {
                 }
             }
 
-            // после выгрузки объектов, файл очищается. (чтобы удостовериться, необходимо закомментировать строки методов создания задач от этого объекта в main.
-            Writer fileWriter = new FileWriter(String.valueOf(filePath));
-            fileWriter.close();
-
-            fileBackedTasksManager.identifier = maxId; // Определение максимального id среди всех выгруженных из файла задач в область оперативной памяти.
-            // необходимо для корректной работы методов addNewTask, addNewSubtask, addNewEpic. Так как в них происходит инкрементирование последнего добавленного ключа в хэш-таблицу.
         } catch (IOException e) {
             throw new ManagerSaveException("Ошибка загрузки из файла");
         }
@@ -119,24 +100,24 @@ public class FileBackedTasksManager extends InMemoryTaskManager {
     }
 
     // данный метод участвует только в загрузке задач из файла в оперативную память.
-    private <T> void addTaskToHashMap(T indefiniteTask) {
+    private void addTaskToHashMap(Task indefiniteTask) {
         if (indefiniteTask != null) {
-            // сделал hashmap protected, можно в принципе указать this.tasks, но выбрал вариант компактнее.
+
             if (indefiniteTask.getClass() == Task.class) {
 
-                Task oldTask = (Task) indefiniteTask;
-                tasks.put(oldTask.getId(), oldTask);
+                tasks.put(indefiniteTask.getId(), indefiniteTask);
 
             } else if (indefiniteTask.getClass() == Subtask.class) {
 
                 Subtask oldTask = (Subtask) indefiniteTask;
+                int epicId = oldTask.getEpicId();
+                epics.get(epicId).addSubtaskIds(oldTask.getId());
                 subtasks.put(oldTask.getId(), oldTask);
 
             } else if (indefiniteTask.getClass() == Epic.class) {
 
                 Epic oldTask = (Epic) indefiniteTask;
                 epics.put(oldTask.getId(), oldTask);
-
             }
         }
     }
@@ -164,21 +145,24 @@ public class FileBackedTasksManager extends InMemoryTaskManager {
     }
 
     @Override
-    public void addNewTask(Task task) {
+    public Task addNewTask(Task task) {
         super.addNewTask(task);
         save();
+        return task;
     }
 
     @Override
-    public void addNewEpic(Epic epic) {
-        super.addNewEpic(epic);
-        save();
-    }
-
-    @Override
-    public void addNewSubtask(Subtask subtask) {
+    public Subtask addNewSubtask(Subtask subtask) {
         super.addNewSubtask(subtask);
         save();
+        return subtask;
+    }
+
+    @Override
+    public Epic addNewEpic(Epic epic) {
+        super.addNewEpic(epic);
+        save();
+        return epic;
     }
 
     @Override

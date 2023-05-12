@@ -1,5 +1,6 @@
 package managers;
 
+import tasks.Subtask;
 import tasks.Task;
 
 import java.util.ArrayList;
@@ -57,5 +58,11 @@ public class CustomLinkedList {
                 node.next.prev = node.prev;
             }
         }
+    }
+
+    //---
+    public void clear() {
+        head = null;
+        tail = null;
     }
 }

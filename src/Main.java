@@ -3,21 +3,22 @@ import managers.Managers;
 import tasks.Epic;
 import tasks.Subtask;
 import tasks.Task;
+import tasks.TaskStatus;
 import utils.AppConfigValidator;
 
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.time.Instant;
 
 public class Main {
 
     public static void main(String[] args) {
         Path file = Paths.get("src/resources/results.csv");
         AppConfigValidator.fileExistenceCheck(file);
-
         FileBackedTasksManager fileBackedTasksManager = Managers.getDefaultFileBackedManager(file);
 
-        fileBackedTasksManager.addNewTask(new Task("Задача 1", "Описание задачи 1"));
-        fileBackedTasksManager.addNewTask(new Task("Задача 2", "Описание задачи 2"));
+        fileBackedTasksManager.addNewTask(new Task(1, "Задача 1", "Описание задачи 1", TaskStatus.NEW, Instant.now(), 30));
+        fileBackedTasksManager.addNewTask(new Task(2, "Задача 1", "Описание задачи 1", TaskStatus.NEW, Instant.now().plusSeconds(3000), 30));
 
         fileBackedTasksManager.addNewEpic(new Epic("Эпик 1", "Описание эпика 1"));
         fileBackedTasksManager.addNewSubtask(new Subtask("Подзадача 1", "Описание подзадачи 1", 3));
@@ -38,9 +39,15 @@ public class Main {
         fileBackedTasksManager.getSubtask(6);
         fileBackedTasksManager.getEpic(7);
 
-        fileBackedTasksManager.removeTask(1);
-        fileBackedTasksManager.removeEpic(3);
 
+        for (Task task : fileBackedTasksManager.timePriority.getPrioritizedTasks()) {
+            System.out.print(task.getStartTime() + "      ");
+        }
+        String print = "Время завершения 1 задачи в приоритетном списке" + fileBackedTasksManager.getTask(1).getEndTime();
+        System.out.printf("%n%s", print);
+
+        //fileBackedTasksManager.removeTask(1);
+        //fileBackedTasksManager.removeEpic(3);
 
         //FileBackedTasksManager fileBackedTasksManager2 = FileBackedTasksManager.load(file);
     }

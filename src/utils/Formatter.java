@@ -4,6 +4,7 @@ import tasks.*;
 import managers.TaskManager;
 import managers.HistoryManager;
 
+import java.time.Instant;
 import java.util.*;
 
 public final class Formatter {
@@ -75,25 +76,31 @@ public final class Formatter {
 
         String[] lineFieldsTask = taskFromCsvFile.split(",");
 
-        // Такая запись + switch позволяет компилятору указать на отсутствие какого-либо перечисления в case.
-        TaskType type = TaskType.valueOf(lineFieldsTask[1]);
-
         int id = Integer.parseInt(lineFieldsTask[0]);
+        TaskType type = TaskType.valueOf(lineFieldsTask[1]);
         String name = lineFieldsTask[2];
-        String description = lineFieldsTask[4];
         TaskStatus taskStatus = TaskStatus.valueOf(lineFieldsTask[3]);
+        String description = lineFieldsTask[4];
+        Instant startTime = Instant.parse(lineFieldsTask[5]);
+        int duration = Integer.parseInt(lineFieldsTask[6]);
+        Instant endTime = Instant.parse(lineFieldsTask[7]);
 
-        // Использую второй конструктор - int id, String name, String description, TaskStatus taskStatus
+        // Использую второй конструктор - int id, String name, String description, TaskStatus taskStatus, Instant startTime, int duration
         switch (type) {
             case TASK:
-                task = new Task(id, name, description, taskStatus);
+                task = new Task(id, name, description, taskStatus, startTime, duration);
                 break;
             case SUBTASK:
-                int epicId = Integer.parseInt(lineFieldsTask[5]);
-                task = new Subtask(id, name, description, taskStatus, epicId);
+                int epicId = Integer.parseInt(lineFieldsTask[8]);
+                task = new Subtask(id, name, description, taskStatus, epicId, startTime, duration);
                 break;
             case EPIC:
-                task = new Epic(id, name, description, taskStatus);
+                task = new Epic(name, description);
+                task.setId(id);
+                task.setStatus(taskStatus);
+                task.setStartTime(startTime);
+                task.setDuration(duration);
+                task.setEndTime(endTime);
                 break;
         }
 

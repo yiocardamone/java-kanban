@@ -9,6 +9,8 @@ import java.util.Map;
 
 public interface TaskManager {
 
+    List<Task> getPrioritizedTasks();
+
     List<Task> getHistory();
 
     void printHistory();
@@ -27,11 +29,11 @@ public interface TaskManager {
 
     Epic getEpic(int id);
 
-    void addNewTask(Task task);
+    Task addNewTask(Task task);
 
-    void addNewEpic(Epic epic);
+    Subtask addNewSubtask(Subtask subtask);
 
-    void addNewSubtask(Subtask subtask);
+    Epic addNewEpic(Epic epic);
 
     void updateTask(Task task);
 
@@ -40,6 +42,8 @@ public interface TaskManager {
     void updateSubtask(Subtask subtask);
 
     void updateEpicStatus(int epicId);
+
+    void updateEpicTime(int epicId);
 
     void removeTask(int id);
 

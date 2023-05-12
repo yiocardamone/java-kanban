@@ -41,4 +41,10 @@ public class InMemoryHistoryManager implements HistoryManager {
         ManageNodeIsRemove.remove(id);
     }
 
+    //---
+    @Override
+    public void clear() {
+        ManageNodeIsRemove.clear();
+        customLinkedList.clear();
+    }
 }
