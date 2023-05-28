@@ -8,18 +8,18 @@ import exceptions.ManagerSaveException;
 
 import java.io.*;
 import java.nio.file.Files;
-import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.Map;
 
 public class FileBackedTasksManager extends InMemoryTasksManager {
-    private static Path filePath;
+    private static String filePath;
 
-    public FileBackedTasksManager(Path filePathDefinition) {
+    public FileBackedTasksManager(String filePathDefinition) {
         filePath = filePathDefinition;
     }
 
-    private void save() {
-        File file = filePath.toFile();
+    protected void save() {
+        File file = Paths.get(filePath).toFile();
         try (BufferedWriter bw = new BufferedWriter(new FileWriter(file));
              BufferedReader br = new BufferedReader(new FileReader(file))) {
 
@@ -40,15 +40,15 @@ public class FileBackedTasksManager extends InMemoryTasksManager {
 
 
         } catch (IOException e) {
-            throw new ManagerSaveException("Ошибка записи в файл");
+            throw new ManagerSaveException("Ошибка записи в файл.");
         }
     }
 
-    public static FileBackedTasksManager load(Path filePathDefinition) {
+    public static FileBackedTasksManager load(String filePathDefinition) {
         FileBackedTasksManager fileBackedTasksManager = Managers.getDefaultFileBackedManager(filePathDefinition);
-
         try {
-            String fileName = Files.readString(filePath);
+            String fileName = Files.readString(Paths.get(filePath));
+
             String[] lines = fileName.split("\n");
 
             int firstTask = 1;
@@ -90,129 +90,134 @@ public class FileBackedTasksManager extends InMemoryTasksManager {
                 }
             }
 
+            return fileBackedTasksManager;
         } catch (IOException e) {
-            throw new ManagerSaveException("Ошибка загрузки из файла");
+            throw new ManagerSaveException("Ошибка загрузки из файла.");
         }
-
-        return fileBackedTasksManager;
     }
 
-    private void addTaskToHashMap(Task indefiniteTask) {
-        if (indefiniteTask != null) {
+        private void addTaskToHashMap (Task indefiniteTask){
+            if (indefiniteTask != null) {
 
-            if (indefiniteTask.getClass() == Task.class) {
+                if (indefiniteTask.getClass() == Task.class) {
 
-                tasks.put(indefiniteTask.getId(), indefiniteTask);
+                    tasks.put(indefiniteTask.getId(), indefiniteTask);
 
-            } else if (indefiniteTask.getClass() == Subtask.class) {
+                } else if (indefiniteTask.getClass() == Subtask.class) {
 
-                Subtask oldTask = (Subtask) indefiniteTask;
-                int epicId = oldTask.getEpicId();
-                epics.get(epicId).addSubtaskIds(oldTask.getId());
-                subtasks.put(oldTask.getId(), oldTask);
+                    Subtask oldTask = (Subtask) indefiniteTask;
+                    int epicId = oldTask.getEpicId();
+                    epics.get(epicId).addSubtaskIds(oldTask.getId());
+                    subtasks.put(oldTask.getId(), oldTask);
 
-            } else if (indefiniteTask.getClass() == Epic.class) {
+                } else if (indefiniteTask.getClass() == Epic.class) {
 
-                Epic oldTask = (Epic) indefiniteTask;
-                epics.put(oldTask.getId(), oldTask);
+                    Epic oldTask = (Epic) indefiniteTask;
+                    epics.put(oldTask.getId(), oldTask);
+                }
             }
         }
-    }
 
-    @Override
-    public Task getTask(int id) {
-        Task task = super.getTask(id);
-        save();
-        return task;
-    }
+        @Override
+        public Task getTask ( int id){
+            Task task = super.getTask(id);
+            save();
+            return task;
+        }
 
-    @Override
-    public Subtask getSubtask(int id) {
-        Subtask subtask = super.getSubtask(id);
-        save();
-        return subtask;
-    }
+        @Override
+        public Subtask getSubtask ( int id){
+            Subtask subtask = super.getSubtask(id);
+            save();
+            return subtask;
+        }
 
-    @Override
-    public Epic getEpic(int id) {
-        Epic epic = super.getEpic(id);
-        save();
-        return epic;
-    }
+        @Override
+        public Epic getEpic ( int id){
+            Epic epic = super.getEpic(id);
+            save();
+            return epic;
+        }
 
-    @Override
-    public Task addNewTask(Task task) {
-        super.addNewTask(task);
-        save();
-        return task;
-    }
+        @Override
+        public Task addNewTask (Task task){
+            super.addNewTask(task);
+            save();
+            return task;
+        }
 
-    @Override
-    public Subtask addNewSubtask(Subtask subtask) {
-        super.addNewSubtask(subtask);
-        save();
-        return subtask;
-    }
+        @Override
+        public Subtask addNewSubtask (Subtask subtask){
+            super.addNewSubtask(subtask);
+            save();
+            return subtask;
+        }
 
-    @Override
-    public Epic addNewEpic(Epic epic) {
-        super.addNewEpic(epic);
-        save();
-        return epic;
-    }
+        @Override
+        public Epic addNewEpic (Epic epic){
+            super.addNewEpic(epic);
+            save();
+            return epic;
+        }
 
-    @Override
-    public void updateTask(Task task) {
-        super.updateTask(task);
-        save();
-    }
+        @Override
+        public boolean updateTask (Task task){
+            boolean success = super.updateTask(task);
+            save();
+            return success;
+        }
 
-    @Override
-    public void updateSubtask(Subtask subtask) {
-        super.updateTask(subtask);
-        save();
-    }
+        @Override
+        public boolean updateSubtask (Subtask subtask){
+            boolean success = super.updateSubtask(subtask);
+            save();
+            return success;
+        }
 
-    @Override
-    public void updateEpic(Epic epic) {
-        super.updateTask(epic);
-        save();
-    }
+        @Override
+        public boolean updateEpic (Epic epic){
+            boolean success = super.updateEpic(epic);
+            save();
+            return success;
+        }
 
-    @Override
-    public void removeTask(int id) {
-        super.removeTask(id);
-        save();
-    }
+        @Override
+        public boolean removeTask ( int id){
+            boolean success = super.removeTask(id);
+            save();
+            return success;
+        }
 
-    @Override
-    public void removeEpic(int id) {
-        super.removeEpic(id);
-        save();
-    }
+        @Override
+        public boolean removeSubtask ( int id){
+            boolean success = super.removeSubtask(id);
+            save();
+            return success;
+        }
 
-    @Override
-    public void removeSubtask(int id) {
-        super.removeSubtask(id);
-        save();
-    }
+        @Override
+        public boolean removeEpic ( int id){
+            boolean success = super.removeEpic(id);
+            save();
+            return success;
+        }
 
-    @Override
-    public void deleteTasks() {
-        super.deleteTasks();
-        save();
-    }
+        @Override
+        public void deleteTasks () {
+            super.deleteTasks();
+            save();
+        }
 
-    @Override
-    public void deleteEpics() {
-        super.deleteEpics();
-        save();
-    }
+        @Override
+        public void deleteSubtasks () {
+            super.deleteSubtasks();
+            save();
+        }
 
-    @Override
-    public void deleteSubtasks() {
-        super.deleteSubtasks();
-        save();
+        @Override
+        public void deleteEpics () {
+            super.deleteEpics();
+            save();
+        }
     }
-}
 

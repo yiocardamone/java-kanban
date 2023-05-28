@@ -97,43 +97,52 @@ public class InMemoryTasksManager implements TaskManager {
 
     @Override
     public Task addNewTask(Task task) {
-        if (task != null && timePriority.validateTask(task)) {
-            task.setId(generateId());
-            tasks.put(identifier, task);
-            timePriority.addPrioritizedTasks(task);
+        if (task == null || !timePriority.validateTask(task)) {
+            return null;
         }
-        return task;
+        task.setId(generateId());
+        tasks.put(identifier, task);
+        timePriority.addPrioritizedTasks(task);
+        return new Task (tasks.get(task.getId()));
     }
 
     @Override
     public Subtask addNewSubtask(Subtask subtask) {
-        if (subtask != null && timePriority.validateTask(subtask)) {
-            int epicId = subtask.getEpicId();
-            Epic epic = epics.get(epicId);
-
-            if (epic != null) {
-
-                subtask.setId(generateId());
-                epic.addSubtaskIds(identifier);
-                subtasks.put(identifier, subtask);
-                updateEpicFromSubtasks(epicId);
-                timePriority.addPrioritizedTasks(subtask);
-            }
+        if (subtask == null || !timePriority.validateTask(subtask)) {
+            return null;
         }
-        return subtask;
+
+        int epicId = subtask.getEpicId();
+        Epic epic = epics.get(epicId);
+
+        if (epic == null) {
+            return null;
+        }
+
+        subtask.setId(generateId());
+        epic.addSubtaskIds(identifier);
+        subtasks.put(identifier, subtask);
+        updateEpicFromSubtasks(epicId);
+        timePriority.addPrioritizedTasks(subtask);
+
+        return new Subtask(subtasks.get(subtask.getId()), epicId);
     }
+
 
     @Override
     public Epic addNewEpic(Epic epic) {
-        if (epic != null) {
-            epic.setId(generateId());
-            epics.put(identifier, epic);
+        if (epic == null) {
+            return null;
         }
-        return epic;
+
+        epic.setId(generateId());
+        epics.put(identifier, epic);
+        updateEpicFromSubtasks(epic.getId());
+        return new Epic(epics.get(epic.getId()));
     }
 
     @Override
-    public void updateTask(Task task) {
+    public boolean updateTask(Task task) {
         if (task != null && tasks.containsKey(task.getId())) {
 
             Task outdatedTask = tasks.get(task.getId());
@@ -146,11 +155,13 @@ public class InMemoryTasksManager implements TaskManager {
             } else {
                 timePriority.addPrioritizedTasks(outdatedTask);
             }
+            return true;
         }
+        return false;
     }
 
     @Override
-    public void updateSubtask(Subtask subtask) {
+    public boolean updateSubtask(Subtask subtask) {
         if (subtask != null && subtasks.containsKey(subtask.getId())) {
             Task outdatedTask = subtasks.get(subtask.getId());
 
@@ -166,16 +177,21 @@ public class InMemoryTasksManager implements TaskManager {
             } else {
                 timePriority.addPrioritizedTasks(outdatedTask);
             }
+            return true;
         }
+        return false;
     }
 
     @Override
-    public void updateEpic(Epic epic) {
+    public boolean updateEpic(Epic epic) {
         if (epic != null && epics.containsKey(epic.getId())) {
             Epic saved = epics.get(epic.getId());
             saved.setName(epic.getName());
             saved.setDescription(epic.getDescription());
+
+            return true;
         }
+        return false;
     }
 
     protected void updateEpicFromSubtasks(int epicId) {
@@ -225,20 +241,24 @@ public class InMemoryTasksManager implements TaskManager {
                 .mapToInt(Subtask::getDuration)
                 .sum();
 
-        currentEpic.setStartTime(startTime.orElse(Instant.MIN));
-        currentEpic.setEndTime(endTime.orElse(Instant.MIN));
+        currentEpic.setStartTime(startTime.orElse(Instant.now()));
+        currentEpic.setEndTime(endTime.orElse(Instant.now()));
         currentEpic.setDuration(duration);
     }
 
     @Override
-    public void removeTask(int id) {
-        timePriority.removeTask(tasks.get(id));
-        tasks.remove(id);
-        historyManager.remove(id);
+    public boolean removeTask(int id) {
+        if (tasks.containsKey(id)) {
+            timePriority.removeTask(tasks.get(id));
+            tasks.remove(id);
+            historyManager.remove(id);
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public void removeSubtask(int id) {
+    public boolean removeSubtask(int id) {
         if (subtasks.containsKey(id)) {
             int epicId = subtasks.get(id).getEpicId();
             epics.get(epicId).getSubtaskIds().remove(Integer.valueOf(id));
@@ -247,11 +267,14 @@ public class InMemoryTasksManager implements TaskManager {
             subtasks.remove(id);
             updateEpicFromSubtasks(epicId);
             historyManager.remove(id);
+
+            return true;
         }
+        return false;
     }
 
     @Override
-    public void removeEpic(int id) {
+    public boolean removeEpic(int id) {
         if (epics.containsKey(id)) {
             Epic epic = epics.get(id);
 
@@ -263,7 +286,10 @@ public class InMemoryTasksManager implements TaskManager {
 
             epics.remove(id);
             historyManager.remove(id);
+
+            return true;
         }
+        return false;
     }
 
     @Override

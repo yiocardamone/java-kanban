@@ -1,54 +1,34 @@
-import managers.FileBackedTasksManager;
-import managers.Managers;
-import tasks.Epic;
-import tasks.Subtask;
-import tasks.Task;
-import tasks.TaskStatus;
-import utils.AppConfigValidator;
+import controller.HttpTaskServer;
+import managers.*;
 
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.time.Instant;
+import tasks.Task;
+import tasks.Subtask;
+import tasks.Epic;
+
+import java.io.IOException;
+import storage.KVServer;
 
 public class Main {
+    public static void main(String[] args) throws IOException {
+        new KVServer().start();
 
-    public static void main(String[] args) {
-        Path file = Paths.get("src/resources/results.csv");
-        AppConfigValidator.fileExistenceCheck(file);
-        FileBackedTasksManager fileBackedTasksManager = Managers.getDefaultFileBackedManager(file);
+        var httpManager = Managers.getDefaultHttpManager("http://localhost:" + KVServer.PORT);
+        var task1 = httpManager.addNewTask(new Task("Подзадача 1", "Описание подзадачи 1"));
+        var epic1 = httpManager.addNewEpic(new Epic("Эпик 1", "Описание эпика 1"));
+        var subtask1 = httpManager.addNewSubtask(new Subtask("Подзадача 1", "Описание подзадачи 1", 1));
+        var subtask2 = httpManager.addNewSubtask(new Subtask("Подзадача 2", "Описание подзадачи 2", 1));
 
-        fileBackedTasksManager.addNewTask(new Task(1, "Задача 1", "Описание задачи 1", TaskStatus.NEW, Instant.now(), 30));
-        fileBackedTasksManager.addNewTask(new Task(2, "Задача 1", "Описание задачи 1", TaskStatus.NEW, Instant.now().plusSeconds(3000), 30));
+        httpManager.getHistory();
+        httpManager.getTask(task1.getId());
+        httpManager.getEpic(epic1.getId());
+        httpManager.getSubtask(subtask1.getId());
+        httpManager.getSubtask(subtask2.getId());
 
-        fileBackedTasksManager.addNewEpic(new Epic("Эпик 1", "Описание эпика 1"));
-        fileBackedTasksManager.addNewSubtask(new Subtask("Подзадача 1", "Описание подзадачи 1", 3));
-        fileBackedTasksManager.addNewSubtask(new Subtask("Подзадача 2", "Описание подзадачи 2", 3));
-        fileBackedTasksManager.addNewSubtask(new Subtask("Подзадача 3", "Описание подзадачи 3", 3));
+        var refreshedHttpManager = new HttpTasksManager("http://localhost:" + KVServer.PORT);
+        refreshedHttpManager.loadingFromStorage();
+        refreshedHttpManager.getPrioritizedTasks();
 
-        fileBackedTasksManager.addNewEpic(new Epic("Эпик 2", "Эпик без подзадач"));
-
-        fileBackedTasksManager.getTask(1);
-        fileBackedTasksManager.getTask(2);
-        fileBackedTasksManager.getTask(1);
-        fileBackedTasksManager.getTask(1);
-        fileBackedTasksManager.getTask(1);
-        fileBackedTasksManager.getTask(2);
-        fileBackedTasksManager.getEpic(3);
-        fileBackedTasksManager.getSubtask(4);
-        fileBackedTasksManager.getSubtask(5);
-        fileBackedTasksManager.getSubtask(6);
-        fileBackedTasksManager.getEpic(7);
-
-        for (Task task : fileBackedTasksManager.timePriority.getPrioritizedTasks()) {
-            System.out.print(task.getStartTime() + "      ");
-        }
-
-        String print = "Время завершения 1 задачи в приоритетном списке: " + fileBackedTasksManager.getTask(1).getEndTime();
-        System.out.printf("%n%s", print);
-
-        fileBackedTasksManager.removeTask(1);
-        fileBackedTasksManager.removeEpic(3);
-
-        FileBackedTasksManager loadsFile = FileBackedTasksManager.load(file);
+        HttpTaskServer httpTaskServer = new HttpTaskServer(httpManager);
+        httpTaskServer.start();
     }
 }

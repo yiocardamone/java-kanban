@@ -35,25 +35,25 @@ public interface TaskManager {
 
     Epic addNewEpic(Epic epic);
 
-    void updateTask(Task task);
+    boolean updateTask(Task task);
 
-    void updateEpic(Epic epic);
+    boolean updateSubtask(Subtask subtask);
 
-    void updateSubtask(Subtask subtask);
+    boolean updateEpic(Epic epic);
 
     void updateEpicStatus(int epicId);
 
     void updateEpicTime(int epicId);
 
-    void removeTask(int id);
+    boolean removeTask(int id);
 
-    void removeEpic(int id);
+    boolean removeSubtask(int id);
 
-    void removeSubtask(int id);
+    boolean removeEpic(int id);
 
     void deleteTasks();
 
-    void deleteEpics();
-
     void deleteSubtasks();
+
+    void deleteEpics();
 }

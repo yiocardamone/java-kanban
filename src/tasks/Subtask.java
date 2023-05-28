@@ -19,6 +19,13 @@ public class Subtask extends Task {
         this.epicId = epicId;
     }
 
+    public Subtask(Task subtask, int epicId) {
+        super(subtask);
+        taskType = TaskType.SUBTASK;
+
+        this.epicId = epicId;
+    }
+
     public int getEpicId() {
         return epicId;
     }

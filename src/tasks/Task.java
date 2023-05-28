@@ -9,6 +9,7 @@ public class Task {
     private String name;
     private String description;
     private TaskStatus taskStatus;
+
     private Instant startTime;
     private int duration;
     private Instant endTime;
@@ -18,10 +19,12 @@ public class Task {
     public Task(String name, String description) {
         this.name = name;
         this.description = description;
-        duration = 0;
 
         taskStatus = TaskStatus.NEW;
         startTime = Instant.now();
+        duration = 0;
+        this.endTime = startTime.plus(duration, ChronoUnit.MINUTES);
+
         taskType = TaskType.TASK;
     }
 
@@ -37,6 +40,16 @@ public class Task {
         taskType = TaskType.TASK;
     }
 
+    public Task(Task task) {
+        this.id = task.id;
+        this.name = task.name;
+        this.description = task.description;
+        this.taskStatus = task.taskStatus;
+        this.startTime = task.startTime;
+        this.duration = task.duration;
+        this.endTime = task.getEndTime();
+        taskType = TaskType.TASK;
+    }
 
     public int getId() {
         return id;

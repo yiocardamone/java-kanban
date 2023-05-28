@@ -10,9 +10,9 @@ public final class AppConfigValidator {
 
     }
 
-    public static void fileExistenceCheck(Path filePathDefinition) {
+    public static void fileExistenceCheck(String filePathDefinition) {
         try {
-            Files.createFile(filePathDefinition);
+            Files.createFile(Path.of(filePathDefinition));
         } catch (IOException ignored) {
 
         }

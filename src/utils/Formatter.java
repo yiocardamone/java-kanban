@@ -1,5 +1,7 @@
 package utils;
 
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
 import tasks.*;
 import managers.TaskManager;
 import managers.HistoryManager;
@@ -101,4 +103,11 @@ public final class Formatter {
         return task;
     }
 
+    // преобразование в GSON
+    public static Gson createGson() {
+        return new GsonBuilder()
+                //принимает в качестве аргументов класс, который нужно конвертировать, а также typeAdapter (от англ. «адаптер типа») — правила его конвертации.
+                .registerTypeAdapter(Instant.class, new InstantAdapter())
+                .create();
+    }
 }
