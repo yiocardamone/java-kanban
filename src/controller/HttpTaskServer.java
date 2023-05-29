@@ -96,7 +96,7 @@ public class HttpTaskServer {
 
     class TasksHandler implements HttpHandler {
         @Override
-        public void handle(HttpExchange exchange) throws IOException {
+        public void handle(HttpExchange exchange) {
             try {
                 String requestPath = exchange.getRequestURI().getPath();
                 String[] pathParts = requestPath.split("/");
@@ -158,6 +158,8 @@ public class HttpTaskServer {
                     response = new Response(exchange, RESPONSE_CODE_BAD_REQUEST, null);
                 }
                 response.writeResponse();
+            } catch (IOException e) {
+                System.out.println("Ошибка выполнения запроса: " + e.getMessage());
             } finally {
                 exchange.close();
             }

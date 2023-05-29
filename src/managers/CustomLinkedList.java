@@ -27,11 +27,11 @@ public class CustomLinkedList {
     public List<Task> getTasks() {
 
         List<Task> arrayHistory = new ArrayList<>();
-        Node<Task> head = this.head;
+        Node<Task> currentHead = this.head;
 
-        while (head != null) {
-            arrayHistory.add(head.data);
-            head = head.next;
+        while (currentHead != null) {
+            arrayHistory.add(currentHead.data);
+            currentHead = currentHead.next;
         }
 
         return arrayHistory;

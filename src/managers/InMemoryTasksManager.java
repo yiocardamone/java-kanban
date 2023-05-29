@@ -103,6 +103,7 @@ public class InMemoryTasksManager implements TaskManager {
         task.setId(generateId());
         tasks.put(identifier, task);
         timePriority.addPrioritizedTasks(task);
+
         return new Task (tasks.get(task.getId()));
     }
 
@@ -138,6 +139,7 @@ public class InMemoryTasksManager implements TaskManager {
         epic.setId(generateId());
         epics.put(identifier, epic);
         updateEpicFromSubtasks(epic.getId());
+
         return new Epic(epics.get(epic.getId()));
     }
 

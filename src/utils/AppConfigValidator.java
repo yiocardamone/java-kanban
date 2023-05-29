@@ -11,10 +11,12 @@ public final class AppConfigValidator {
     }
 
     public static void fileExistenceCheck(String filePathDefinition) {
+        System.out.println("Creating a file to store serialized tasks and history");
+
         try {
             Files.createFile(Path.of(filePathDefinition));
-        } catch (IOException ignored) {
-
+        } catch (IOException e) {
+            System.out.print("File results.csv already exists");
         }
     }
 }

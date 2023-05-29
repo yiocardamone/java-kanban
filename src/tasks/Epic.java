@@ -14,15 +14,12 @@ public class Epic extends Task {
         taskType = TaskType.EPIC;
     }
 
-    // данный конструктор используется только при обновлении объекта.
     public Epic(int id, String name, String description) {
         super(name, description);
         taskType = TaskType.EPIC;
         this.setId(id);
     }
 
-    // здесь может быть много ошибок из-за полей startTime, duration, endTime. Для поля taskStatus придется в вызов метода создания нового эпика,
-    // добавить вызов метода определения актуального статуса.
     public Epic(Epic epic) {
         super(epic);
         taskType = TaskType.EPIC;

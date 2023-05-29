@@ -27,6 +27,7 @@ public class TimePriority {
         prioritizedTasks.remove(outdatedTask);
     }
 
+
     public boolean validateTask(Task task) {
         if (this.getPrioritizedTasks().size() == 0) {
             return true;
@@ -39,19 +40,19 @@ public class TimePriority {
 
         if (nextTask == null) {
             nextTask = prioritizedTasks.last();
-            return crossing(nextTask.getEndTime(), task.getStartTime());
+            return searchCrossing(nextTask.getEndTime(), task.getStartTime());
         }
 
         Task previousTask = prioritizedTasks.lower(nextTask);
 
         if (previousTask == null) {
-            return crossing(task.getEndTime(), nextTask.getStartTime());
+            return searchCrossing(task.getEndTime(), nextTask.getStartTime());
         }
 
-        return crossing(previousTask.getEndTime(), task.getStartTime()) && crossing(task.getEndTime(), nextTask.getStartTime());
+        return searchCrossing(previousTask.getEndTime(), task.getStartTime()) && searchCrossing(task.getEndTime(), nextTask.getStartTime());
     }
 
-    private boolean crossing(Instant leftBorder, Instant rightBorder) {
+    private boolean searchCrossing(Instant leftBorder, Instant rightBorder) {
         return leftBorder.isBefore(rightBorder);
     }
 }
